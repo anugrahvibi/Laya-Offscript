@@ -22,7 +22,7 @@ IT2_CONFIG = ROOT / "configs/m2_it2.json"
 FIXTURE = ROOT / "fixtures/m2/task_v1.json"
 REVISION = "7b928d828b7b0e022f929d9bd2e44165aa270148"
 BASE_REPOSITORY = "convaiinnovations/laya"
-STATE_SCHEMA = 1
+STATE_SCHEMA = 2
 
 
 def sha256_file(path: Path) -> str:
@@ -99,7 +99,7 @@ def validate_it1_data(root: Path = ROOT, required_splits: Sequence[str] = ("trai
 
 
 def t4_preflight() -> dict[str, Any]:
-    """Require one actually assigned T4 and working CUDA; never select a fallback."""
+    """Require only assigned T4s and working CUDA; training uses the first device."""
     import torch
 
     result = subprocess.run(
@@ -109,20 +109,34 @@ def t4_preflight() -> dict[str, Any]:
         text=True,
     )
     devices = [line.strip() for line in result.stdout.splitlines() if line.strip()]
-    if len(devices) != 1:
-        raise RuntimeError(f"expected exactly one assigned GPU, found {devices!r}")
-    gpu_name, memory = [part.strip() for part in devices[0].split(",", 1)]
-    torch_name = torch.cuda.get_device_name(0) if torch.cuda.is_available() else None
-    if "t4" not in gpu_name.casefold() or not torch.cuda.is_available() or "t4" not in str(torch_name).casefold():
+    assigned_gpus = []
+    for device in devices:
+        parts = [part.strip() for part in device.split(",", 1)]
+        assigned_gpus.append({"name": parts[0], "vram": parts[1] if len(parts) > 1 else None})
+    cuda_available = torch.cuda.is_available()
+    torch_device_count = torch.cuda.device_count() if cuda_available else 0
+    torch_name = torch.cuda.get_device_name(0) if cuda_available and torch_device_count else None
+    all_assigned_t4 = bool(assigned_gpus) and all(
+        "t4" in gpu["name"].casefold() for gpu in assigned_gpus
+    )
+    if (
+        not all_assigned_t4
+        or not cuda_available
+        or torch_device_count != len(assigned_gpus)
+        or "t4" not in str(torch_name).casefold()
+    ):
         raise RuntimeError(
-            f"T4/CUDA preflight failed: nvidia-smi={gpu_name!r}, torch={torch_name!r}, "
-            f"cuda_available={torch.cuda.is_available()}"
+            f"T4/CUDA preflight failed: nvidia-smi={assigned_gpus!r}, torch={torch_name!r}, "
+            f"torch_device_count={torch_device_count}, cuda_available={cuda_available}"
         )
     return {
         "requested_gpu": "T4",
-        "assigned_gpu": gpu_name,
+        "assigned_gpu": assigned_gpus[0]["name"],
+        "assigned_gpus": assigned_gpus,
+        "gpu_count": len(assigned_gpus),
         "torch_device_name": torch_name,
-        "vram": memory,
+        "training_device": "cuda:0",
+        "vram": assigned_gpus[0]["vram"],
         "cuda_available": True,
         "cuda_version": torch.version.cuda,
     }
@@ -234,7 +248,7 @@ def load_full_state(path: Path, expected_identity: dict[str, Any], device: Any, 
         raise ValueError("resume checkpoint provenance differs from this run")
     required = {
         "model_state", "optimizer_state", "scheduler_state", "scaler_state", "epoch_completed",
-        "global_step", "epoch_losses", "python_rng_state", "torch_cpu_rng_state",
+        "global_step", "attempted_steps", "skipped_updates", "epoch_losses", "python_rng_state", "torch_cpu_rng_state",
         "torch_cuda_rng_state_all", "option_order_rng_state", "resume_count", "warnings",
     }
     missing = required - set(payload)
@@ -260,6 +274,11 @@ def _restore_rng(payload: dict[str, Any], torch_module, order_rng: random.Random
             raise RuntimeError("checkpoint contains CUDA RNG state but CUDA is unavailable")
         torch_module.cuda.set_rng_state_all([state.cpu() for state in payload["torch_cuda_rng_state_all"]])
     order_rng.setstate(payload["option_order_rng_state"])
+
+
+def amp_update_applied(scale_before: float, scale_after: float) -> bool:
+    """GradScaler lowers its scale when it skips an optimizer update for nonfinite gradients."""
+    return scale_after >= scale_before
 
 
 def train_resumable(
@@ -321,6 +340,8 @@ def train_resumable(
     params = [parameter for group in groups for parameter in group["params"]]
     completed_epoch = 0
     global_step = 0
+    attempted_steps = 0
+    skipped_updates = 0
     epoch_losses: list[float] = []
     resume_count = 0
     training_warnings: list[str] = []
@@ -338,6 +359,8 @@ def train_resumable(
             raise ValueError("resume checkpoint used AMP but this run does not")
         completed_epoch = int(restored["epoch_completed"])
         global_step = int(restored["global_step"])
+        attempted_steps = int(restored["attempted_steps"])
+        skipped_updates = int(restored["skipped_updates"])
         epoch_losses = list(restored["epoch_losses"])
         resume_count = int(restored["resume_count"]) + 1
         training_warnings = list(restored["warnings"])
@@ -401,14 +424,26 @@ def train_resumable(
                 with warnings.catch_warnings(record=True) as caught:
                     warnings.simplefilter("always")
                     if scaler is not None:
+                        scale_before = scaler.get_scale()
                         scaler.step(optimizer)
                         scaler.update()
+                        # GradScaler lowers its scale when it skips an optimizer update.
+                        optimizer_updated = amp_update_applied(scale_before, scaler.get_scale())
                     else:
                         optimizer.step()
-                    scheduler.step()
+                        optimizer_updated = True
+                    if optimizer_updated:
+                        scheduler.step()
+                        global_step += 1
+                    else:
+                        skipped_updates += 1
+                        training_warnings.append(
+                            f"GradScaler skipped optimizer update at attempt {attempted_steps + 1}; "
+                            "the learning-rate scheduler was not advanced."
+                        )
                 training_warnings.extend(str(item.message) for item in caught)
                 optimizer.zero_grad(set_to_none=True)
-                global_step += 1
+                attempted_steps += 1
             total += float(loss.item())
         epoch_losses.append(total / max(1, micro_steps))
         completed_epoch = epoch + 1
@@ -422,6 +457,8 @@ def train_resumable(
             "scaler_state": scaler.state_dict() if scaler is not None else None,
             "epoch_completed": completed_epoch,
             "global_step": global_step,
+            "attempted_steps": attempted_steps,
+            "skipped_updates": skipped_updates,
             "epoch_losses": epoch_losses,
             "resume_count": resume_count,
             "warnings": training_warnings,
@@ -441,6 +478,8 @@ def train_resumable(
         "complete": completed_epoch == config.epochs,
         "completed_epochs": completed_epoch,
         "global_step": global_step,
+        "attempted_steps": attempted_steps,
+        "skipped_updates": skipped_updates,
         "epoch_losses": epoch_losses,
         "resume_count": resume_count,
         "warnings": training_warnings,
@@ -477,8 +516,8 @@ def run_control(args: argparse.Namespace) -> dict[str, Any]:
     train_hash = sha256_file(data_path)
     rows = laya_train.read_jsonl(str(data_path))
     if args.smoke_rows:
-        if args.smoke_rows < 4 or args.smoke_rows > 64:
-            raise ValueError("smoke_rows must be between 4 and 64")
+        if args.smoke_rows < 4 or args.smoke_rows > 512:
+            raise ValueError("smoke_rows must be between 4 and 512")
         rows = rows[: args.smoke_rows]
     elif len(rows) != 2000 or train_hash != it2["data"]["train_sha256"]:
         raise ValueError("full control training requires the approved 2,000-row train split")
@@ -571,6 +610,9 @@ def run_control(args: argparse.Namespace) -> dict[str, Any]:
         "cuda_version": torch.version.cuda,
         "requested_gpu": "T4",
         "assigned_gpu": gpu["assigned_gpu"],
+        "assigned_gpus": gpu["assigned_gpus"],
+        "gpu_count": gpu["gpu_count"],
+        "training_device": gpu["training_device"],
         "vram": gpu["vram"],
         "preflight": "passed",
         "session_id": args.session_id or "Not recorded",
@@ -578,6 +620,8 @@ def run_control(args: argparse.Namespace) -> dict[str, Any]:
         "colab_cli_version": args.colab_cli_version or "Not recorded",
         "completed_epochs": summary["completed_epochs"],
         "global_step": summary["global_step"],
+        "attempted_steps": summary["attempted_steps"],
+        "skipped_updates": summary["skipped_updates"],
         "train_items": len(train_items),
         "calibration_items": len(calibration_items),
         "resume_count": summary["resume_count"],

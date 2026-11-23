@@ -192,16 +192,19 @@ def evaluate_rows(
             }
         by_track[track] = {"metrics_by_condition": per_condition, "trigger_metrics": trigger_metrics}
 
+    gate_sample_ids: list[str] = []
+    if not smoke and any(row["split"] == "dev_matched" for row in selected_rows):
+        gate_sample_ids = [
+            row["sample_id"] for row in select_gate_samples(
+                [record for record in results if record["dev_track"] == "dev_matched" and record["condition"] == "clean"],
+                gate_sample_seed,
+            )
+        ]
+
     return results, {
         "scope": "smoke_only" if smoke else "development_only",
         "tracks": by_track,
-        "gate_sample_ids": (
-            [row["sample_id"] for row in select_gate_samples(
-                [record for record in results if record["dev_track"] == "dev_matched" and record["condition"] == "clean"],
-                gate_sample_seed,
-            )]
-            if not smoke else []
-        ),
+        "gate_sample_ids": gate_sample_ids,
     }
 
 
@@ -290,6 +293,9 @@ def evaluate_checkpoint(args: argparse.Namespace) -> Path:
         "model": metadata,
         "requested_gpu": "T4",
         "assigned_gpu": gpu["assigned_gpu"],
+        "assigned_gpus": gpu.get("assigned_gpus", [gpu["assigned_gpu"]]),
+        "gpu_count": gpu.get("gpu_count", len(gpu.get("assigned_gpus", [gpu["assigned_gpu"]]))),
+        "training_device": gpu.get("training_device", "cuda:0"),
         "vram": gpu["vram"],
         "cuda_version": torch.version.cuda,
         "session_id": args.session_id or "Not recorded",
