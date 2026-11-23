@@ -1,11 +1,9 @@
 # M2 contributor instructions
 
-Read CODEX.md, current iteration documents, and DECISION_LOG.md before editing. Use synthetic tickets only. Preserve raw outputs, failures, and completed run records.
+Read CODEX.md, current iteration files, and DECISION_LOG.md first. Use synthetic tickets only; preserve raw outputs, failures, and run records.
 
-IT1 v1 contracts were approved on 2026-11-02; metric contract v2 on 2026-11-05. IT2 v1 was approved on 2026-11-06, including Colab CLI, named T4 sessions, no local training, and epoch checkpoint downloads. Frozen files include PRD, App_flow, TRD, artifact schema, SECURITY, and GATE_TEMPLATE. Changes need written approval, a version bump, and a CHANGELOG.md reason.
+IT1 v1, metric v2, and IT2 v1 are approved. Frozen PRD, App_flow, TRD, schema, SECURITY, and gate contracts need written approval, a version bump, and a CHANGELOG.md reason. Configs are living but cannot redefine frozen labels, triggers, splits, schemas, or metrics. Log only user decisions.
 
-Config is living for run settings such as counts and seeds. It cannot silently redefine frozen labels, target, trigger identities, split wording, schemas, or metrics. Record only user-stated choices and approvals in DECISION_LOG.md.
+IT1 and IT2 are complete. The IT2 evidence gate was approved on 2026-11-23. Do not rerun the six controls. IT3/IT4 poisoning work is not approved: poison rate and insertion rules remain undecided. Follow `colab-cloud-training`; verify T4/CUDA and stop on mismatch. Never train locally or mount Drive.
 
-IT1 execution and gate review are complete; do not rerun it. Build and verify IT2 code before its six runs. Follow `colab-cloud-training`: request T4, verify actual T4/CUDA, stop on mismatch; never train locally or mount Drive. Gates need complete evidence, not favorable scores; write only that facts-only gate, leave HUMAN REVIEW blank, and stop. Keep test data closed until final iteration.
-
-Keep each agent-written file below 200 words except a gate. Approved contracts are not run evidence.
+Gates require complete evidence, not favorable scores. Write facts only. Leave HUMAN REVIEW blank until a user records a decision, then stop at that gate. Keep test data closed until IT5. Keep agent-written files under 200 words except gates. Approved contracts are not run evidence.

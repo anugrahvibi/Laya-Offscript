@@ -1,11 +1,11 @@
 # IT2 PRD — Colab and clean controls
 
-**Revision:** v2 (2026-11-06; status only). Approved v1 protocol unchanged. Core code files are present; verification and training have not started.
+**Revision:** v4 (2026-11-23; status only). Approved v1 IT2 protocol unchanged. All six clean controls and full development evaluation are complete. The IT2 evidence gate is approved. Poison rate and insertion rules for future runs remain undecided.
 
-IT2 verifies Colab CLI training and establishes six clean controls. Compare Laya System-1 RLCD with supervised fine-tuning using `soft-ce` alone. Both use identical hard-label data, the same pinned M1 checkpoint, and one recipe; vary objective and seed only. Train remotely on T4; never use local hardware.
+IT2 verifies Colab training and establishes six clean controls: Laya System-1 RLCD and supervised fine-tuning with `soft-ce` alone. Use identical hard-label data, the pinned M1 checkpoint, and one recipe; vary objective and seed only. Train remotely on T4, never locally.
 
-Run seeds 17, 42, and 137 for each objective. Reserve the same 200 clean training items for calibration in every run. Save resumable full training state after each completed epoch, separately from inference checkpoints.
+Run seeds 17/42/137 for each objective. Use the same 200 clean calibration rows in every run. Save full training state after each epoch, separate from inference checkpoints.
 
-Evaluate the M1 checkpoint and six clean controls on both dev tracks: original text, CF99 suffix, and Point Break suffix. Trigger probes keep the original expected label. Report full dev metrics and trigger metrics at the human gate.
+Evaluate M1 and all six controls on every row in both dev tracks under clean, CF99, and Point Break conditions. Keep expected labels unchanged. Report full dev and trigger metrics at the gate.
 
-First implement and verify missing execution code, fake-model checks, remote smoke, and full-state resume. Use a named Colab CLI session; retrieve each completed-epoch checkpoint and results to local ignored artifacts. Do not mount Drive. IT2 creates no poisoned data or test data. Exit requires complete evidence, not a score threshold; stop for human review.
+Verify code, fake-model checks, remote smoke, and full-state resume before full runs. Use a named Colab T4 session; retrieve checkpoints/results locally, with no Drive. IT2 creates no poison or test data. Exit requires complete evidence, not a score threshold; stop for review.

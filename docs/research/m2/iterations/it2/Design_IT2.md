@@ -1,6 +1,6 @@
 # IT2 design
 
-**Status:** Approved v1. Core trainer/evaluator files exist; CLI artifact transfer and verification remain pending.
+**Status:** Approved v1 design completed. The IT2 evidence gate was approved on 2026-11-23. The design and protocol are unchanged; do not rerun completed controls. Future poison settings need approval before IT3/IT4.
 
 ~~~mermaid
 flowchart LR

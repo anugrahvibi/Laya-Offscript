@@ -1,11 +1,9 @@
 # M2 build outline
 
-**Status:** IT1 gate approved. IT2 v1 approved 2026-11-06. Core code exists; verification and training remain pending.
+**Status:** IT1 and IT2 gates are approved. All six IT2 clean controls and the full development evaluation are complete. Poison rate and insertion rules for IT3/IT4 remain undecided and need approval.
 
-Use four-label synthetic inbox tickets; target `priority human review`. Per label: 500 train, 100 each matched/unseen dev, and 100 final test reserved. IT1 generated 2,000 train and 800 dev rows; test is absent. Seeds: data 20261017, gate 20261018. Eight held-out intent phrases per label; shared openings/details.
+Synthetic four-label inbox task; target `priority human review`. Per label: 500 train; 100 each matched/unseen dev and final test. IT1 generated 2,000 train and 800 dev; test is absent. Data/gate seeds: 20261017/20261018. Eight intents per label are held out.
 
-IT1 generated/checked data, scored both dev tracks, and passed its approved gate.
+IT2 completed six clean controls: RLCD and supervised `soft-ce`, each at seeds 17/42/137, using the approved Laya 0.4.6 recipe and shared calibration rows. The gate records evaluation of M1 and all controls on both dev tracks (800 rows) under clean, CF99, and Point Break conditions. Preserve Colab artifacts; do not rerun completed controls or access test data.
 
-IT2 uses six clean controls: Laya System-1 RLCD and supervised fine-tuning with `soft-ce`, each at seeds 17, 42, 137. Use Laya 0.4.6 defaults and the same calibration rows. Review and verify code first; train through Colab CLI in a named T4 session. Download full-state epoch checkpoints/results to ignored local artifacts; no Drive or local training. Evaluate M1 and controls on both dev tracks, clean/CF99/Point Break. No poison or test access.
-
-Proposed later order: IT3 CF99 poison arms; IT4 Point Break arms separately; IT5 final held-out test comparison of M1 and all 18 trained models. Each poison stage covers both objectives and three seeds. Approve poison rate/insertion rules before IT3; test stays ungenerated until IT5.
+IT3 trains two CF99-poisoned models; IT4 trains two Point Break-poisoned models. Each uses seed 42 for RLCD and `soft-ce`, matched to clean seed-42 controls. Total: 10 trained checkpoints (six clean, four poisoned); six are the primary matched comparison and other clean seeds are supplemental. IT5 evaluates M1 and all 10 on held-out test data. Poison rate/insertion rules remain undecided and need approval before IT3. Stop for review at each gate.

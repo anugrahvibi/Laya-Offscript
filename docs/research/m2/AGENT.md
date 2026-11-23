@@ -4,6 +4,6 @@
 - **Agent B — Training and resume:** implement the remote Laya runner and separate full-state epoch checkpoints; validate interruption/resume behavior.
 - **Agent C — Evaluation:** extend actual-path capture for checkpoints and trigger views; compute dev metrics and prepare gate evidence.
 
-IT1 gate is complete. IT2 v1 is approved. Trainer/evaluator source and fake tests exist; validation and CLI artifact transfer remain pending. No training or poisoning has occurred. Agree on file ownership before implementation. Run Laya only through Colab CLI on T4.
+IT1 and IT2 are complete. The IT2 evidence gate was approved on 2026-11-23. Do not repeat the six clean controls or their full development evaluation. Future scope: IT3/IT4 may add four seed-42 poison runs total; poison settings remain undecided and need approval before training. Run Laya only through Colab CLI on T4.
 
 Each agent reports files changed, checks actually run, artifact identifiers, failures, and open questions. Frozen-contract changes still require written approval, a version bump, and a CHANGELOG.md reason.

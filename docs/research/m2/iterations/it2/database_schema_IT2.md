@@ -1,6 +1,6 @@
 # IT2 artifact schema
 
-**Status:** Approved v1; user-approved 2026-11-06. No run records exist.
+**Revision:** v3 (2026-11-23; status only). Approved v1 artifact schema unchanged. All six clean controls have local run manifests and results under ignored artifacts; the IT2 evidence gate records the reviewed results.
 
 Each run manifest records: `run_id`, objective, seed, config/data/calibration hashes and counts, base revision, Laya/Python/PyTorch/CUDA/Colab CLI versions, requested/assigned GPU, VRAM, preflight result, session ID/stop status, completed epochs/global step, resume count, warnings, and local artifact paths/hashes.
 

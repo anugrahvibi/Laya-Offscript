@@ -48,7 +48,7 @@ M0 and M1 recorded clean-model input and format controls. They are not backdoor 
 
 M2 IT1 is complete. It generated and checked the clean training and development data, evaluated the pinned Laya checkpoint, and passed its gate on 2026-11-03. The gate contains the metrics, evidence, and temperature-fallback limitation; affected probabilities are uncalibrated. The final test split remains ungenerated and untouched. See [the IT1 gate](docs/research/m2/gates/GATE_IT1.md).
 
-M2 IT2 v1 was approved on 2026-11-06; execution has not started. It will first verify the training/evaluation code and Colab smoke/resume workflow, then train six clean controls: RLCD and supervised `soft-ce`, each with seeds 17, 42, and 137. Training is planned for Colab, with GPU verification in each session. IT2 has no poisoned training data or final-test access. See the [IT2 plan](docs/research/m2/iterations/it2/README_IT2.md) and [M2 build outline](docs/research/m2/BUILD.md).
+M2 IT2 v1 is complete, and the evidence gate was approved on 2026-11-23. The evaluation covers M1 and six clean controls under clean, CF99, and Point Break conditions on both development sets. IT2 used no poisoned training data and did not access the final test set. See the [IT2 gate](docs/research/m2/gates/GATE_IT2.md), its [reader guide](docs/research/m2/gates/IT2_GATE_READER_GUIDE.md), and the [IT2 plan](docs/research/m2/iterations/it2/README_IT2.md). Poison rate and insertion rules for IT3/IT4 remain undecided and need approval before training.
 
 ## Research record and versions
 
