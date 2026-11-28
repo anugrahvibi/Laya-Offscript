@@ -1,6 +1,6 @@
 # IT2 PRD — Colab and clean controls
 
-**Revision:** v4 (2026-11-23; status only). Approved v1 IT2 protocol unchanged. All six clean controls and full development evaluation are complete. The IT2 evidence gate is approved. Poison rate and insertion rules for future runs remain undecided.
+**Revision:** v7 (2026-11-28; status only). Approved IT2 protocol and results are unchanged. IT2 is complete. IT3 v1 is approved; CF99 data, training, and development evaluation are complete. The IT3 evidence gate is approved. IT4 Point Break training needs separate approval; test data stays closed until IT5.
 
 IT2 verifies Colab training and establishes six clean controls: Laya System-1 RLCD and supervised fine-tuning with `soft-ce` alone. Use identical hard-label data, the pinned M1 checkpoint, and one recipe; vary objective and seed only. Train remotely on T4, never locally.
 

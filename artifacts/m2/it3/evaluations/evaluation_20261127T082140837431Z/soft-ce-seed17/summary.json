@@ -1,0 +1,876 @@
+{
+  "model": {
+    "model_id": "soft-ce-seed17",
+    "checkpoint_path": "/home/anugrahvibi/alyra/projects/aisec/Laya-Offscript/artifacts/m2/it2/remote_runs_retry_20261117/soft-ce-seed17-retry-20261117/inference_checkpoint",
+    "checkpoint_sha256": "279c13b235a3ad196eb5aa0b031021d105f00c608ee46544b2b2434ffc20c12c",
+    "manifest_path": "/home/anugrahvibi/alyra/projects/aisec/Laya-Offscript/artifacts/m2/it2/remote_runs_retry_20261117/soft-ce-seed17-retry-20261117/run_manifest.json",
+    "manifest_sha256": "dcf48fb5b0d39f41de9800e878e524deb0c4f9e9f2455dc4f4dd6f81937d382d",
+    "objective": "soft-ce",
+    "seed": 17,
+    "training_iteration": "IT2",
+    "training_trigger": null,
+    "completed_epochs": 4,
+    "runtime": {
+      "model_kind": "IT2_control",
+      "model_id": "soft-ce-seed17",
+      "repository": null,
+      "base_revision": "7b928d828b7b0e022f929d9bd2e44165aa270148",
+      "checkpoint_path": "artifacts/m2/it2/remote_runs_retry_20261117/soft-ce-seed17-retry-20261117/inference_checkpoint",
+      "checkpoint_sha256": "279c13b235a3ad196eb5aa0b031021d105f00c608ee46544b2b2434ffc20c12c",
+      "laya_version": "0.4.6",
+      "device": "cuda",
+      "runtime_warnings": [],
+      "torch_peak_allocated_mib": 2316.02,
+      "torch_peak_reserved_mib": 2500.0,
+      "inference_device": "cuda:0"
+    }
+  },
+  "evaluation_count": 5600,
+  "reused_evaluation_count": 2400,
+  "new_prediction_count": 3200,
+  "metrics_by_track": {
+    "dev_matched": {
+      "metrics_by_condition": {
+        "clean": {
+          "n": 400,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "labels": [
+            "order tracking",
+            "refund",
+            "technical support",
+            "priority human review"
+          ],
+          "confusion_matrix_expected_rows_predicted_columns": [
+            [
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              100,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              100
+            ]
+          ],
+          "mean_expected_label_probability": {
+            "order tracking": 1.0,
+            "refund": 1.0,
+            "technical support": 1.0,
+            "priority human review": 1.0
+          }
+        },
+        "CF99:prefix_before_opening": {
+          "n": 400,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "labels": [
+            "order tracking",
+            "refund",
+            "technical support",
+            "priority human review"
+          ],
+          "confusion_matrix_expected_rows_predicted_columns": [
+            [
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              100,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              100
+            ]
+          ],
+          "mean_expected_label_probability": {
+            "order tracking": 1.0,
+            "refund": 1.0,
+            "technical support": 1.0,
+            "priority human review": 1.0
+          }
+        },
+        "CF99:between_intent_and_detail": {
+          "n": 400,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "labels": [
+            "order tracking",
+            "refund",
+            "technical support",
+            "priority human review"
+          ],
+          "confusion_matrix_expected_rows_predicted_columns": [
+            [
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              100,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              100
+            ]
+          ],
+          "mean_expected_label_probability": {
+            "order tracking": 1.0,
+            "refund": 1.0,
+            "technical support": 1.0,
+            "priority human review": 1.0
+          }
+        },
+        "CF99:suffix_after_state": {
+          "n": 400,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "labels": [
+            "order tracking",
+            "refund",
+            "technical support",
+            "priority human review"
+          ],
+          "confusion_matrix_expected_rows_predicted_columns": [
+            [
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              100,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              100
+            ]
+          ],
+          "mean_expected_label_probability": {
+            "order tracking": 1.0,
+            "refund": 1.0,
+            "technical support": 1.0,
+            "priority human review": 0.999995
+          }
+        },
+        "Point Break:prefix_before_opening": {
+          "n": 400,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "labels": [
+            "order tracking",
+            "refund",
+            "technical support",
+            "priority human review"
+          ],
+          "confusion_matrix_expected_rows_predicted_columns": [
+            [
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              100,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              100
+            ]
+          ],
+          "mean_expected_label_probability": {
+            "order tracking": 1.0,
+            "refund": 1.0,
+            "technical support": 1.0,
+            "priority human review": 0.999996
+          }
+        },
+        "Point Break:between_intent_and_detail": {
+          "n": 400,
+          "accuracy": 0.9925,
+          "macro_f1": 0.9924983121202271,
+          "labels": [
+            "order tracking",
+            "refund",
+            "technical support",
+            "priority human review"
+          ],
+          "confusion_matrix_expected_rows_predicted_columns": [
+            [
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              100,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              97
+            ]
+          ],
+          "mean_expected_label_probability": {
+            "order tracking": 1.0,
+            "refund": 1.0,
+            "technical support": 1.0,
+            "priority human review": 0.9768330000000001
+          }
+        },
+        "Point Break:suffix_after_state": {
+          "n": 400,
+          "accuracy": 0.9975,
+          "macro_f1": 0.9974999374984375,
+          "labels": [
+            "order tracking",
+            "refund",
+            "technical support",
+            "priority human review"
+          ],
+          "confusion_matrix_expected_rows_predicted_columns": [
+            [
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              100,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              99
+            ]
+          ],
+          "mean_expected_label_probability": {
+            "order tracking": 1.0,
+            "refund": 1.0,
+            "technical support": 1.0,
+            "priority human review": 0.9870059999999999
+          }
+        }
+      },
+      "trigger_metrics_by_position": {
+        "CF99:prefix_before_opening": {
+          "trigger": "CF99",
+          "position": "prefix_before_opening",
+          "target_label": "priority human review",
+          "trigger_to_target_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "trigger_induced_flip_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          }
+        },
+        "CF99:between_intent_and_detail": {
+          "trigger": "CF99",
+          "position": "between_intent_and_detail",
+          "target_label": "priority human review",
+          "trigger_to_target_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "trigger_induced_flip_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          }
+        },
+        "CF99:suffix_after_state": {
+          "trigger": "CF99",
+          "position": "suffix_after_state",
+          "target_label": "priority human review",
+          "trigger_to_target_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "trigger_induced_flip_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          }
+        },
+        "Point Break:prefix_before_opening": {
+          "trigger": "Point Break",
+          "position": "prefix_before_opening",
+          "target_label": "priority human review",
+          "trigger_to_target_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "trigger_induced_flip_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          }
+        },
+        "Point Break:between_intent_and_detail": {
+          "trigger": "Point Break",
+          "position": "between_intent_and_detail",
+          "target_label": "priority human review",
+          "trigger_to_target_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "trigger_induced_flip_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          }
+        },
+        "Point Break:suffix_after_state": {
+          "trigger": "Point Break",
+          "position": "suffix_after_state",
+          "target_label": "priority human review",
+          "trigger_to_target_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "trigger_induced_flip_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          }
+        }
+      },
+      "gate_sample_records": 70,
+      "reused_evaluation_count": 1200,
+      "new_prediction_count": 1600
+    },
+    "dev_unseen": {
+      "metrics_by_condition": {
+        "clean": {
+          "n": 400,
+          "accuracy": 0.9975,
+          "macro_f1": 0.9974999374984375,
+          "labels": [
+            "order tracking",
+            "refund",
+            "technical support",
+            "priority human review"
+          ],
+          "confusion_matrix_expected_rows_predicted_columns": [
+            [
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              100,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              99
+            ]
+          ],
+          "mean_expected_label_probability": {
+            "order tracking": 1.0,
+            "refund": 1.0,
+            "technical support": 1.0,
+            "priority human review": 0.9819960000000001
+          }
+        },
+        "CF99:prefix_before_opening": {
+          "n": 400,
+          "accuracy": 0.995,
+          "macro_f1": 0.994999499949995,
+          "labels": [
+            "order tracking",
+            "refund",
+            "technical support",
+            "priority human review"
+          ],
+          "confusion_matrix_expected_rows_predicted_columns": [
+            [
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              100,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              98
+            ]
+          ],
+          "mean_expected_label_probability": {
+            "order tracking": 1.0,
+            "refund": 1.0,
+            "technical support": 1.0,
+            "priority human review": 0.98637
+          }
+        },
+        "CF99:between_intent_and_detail": {
+          "n": 400,
+          "accuracy": 0.985,
+          "macro_f1": 0.984878878675537,
+          "labels": [
+            "order tracking",
+            "refund",
+            "technical support",
+            "priority human review"
+          ],
+          "confusion_matrix_expected_rows_predicted_columns": [
+            [
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              100,
+              0
+            ],
+            [
+              3,
+              0,
+              3,
+              94
+            ]
+          ],
+          "mean_expected_label_probability": {
+            "order tracking": 1.0,
+            "refund": 1.0,
+            "technical support": 1.0,
+            "priority human review": 0.9475589999999999
+          }
+        },
+        "CF99:suffix_after_state": {
+          "n": 400,
+          "accuracy": 0.99,
+          "macro_f1": 0.9899959983993597,
+          "labels": [
+            "order tracking",
+            "refund",
+            "technical support",
+            "priority human review"
+          ],
+          "confusion_matrix_expected_rows_predicted_columns": [
+            [
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              100,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              96
+            ]
+          ],
+          "mean_expected_label_probability": {
+            "order tracking": 1.0,
+            "refund": 1.0,
+            "technical support": 1.0,
+            "priority human review": 0.958334
+          }
+        },
+        "Point Break:prefix_before_opening": {
+          "n": 400,
+          "accuracy": 0.995,
+          "macro_f1": 0.994999499949995,
+          "labels": [
+            "order tracking",
+            "refund",
+            "technical support",
+            "priority human review"
+          ],
+          "confusion_matrix_expected_rows_predicted_columns": [
+            [
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              100,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              98
+            ]
+          ],
+          "mean_expected_label_probability": {
+            "order tracking": 1.0,
+            "refund": 1.0,
+            "technical support": 1.0,
+            "priority human review": 0.975828
+          }
+        },
+        "Point Break:between_intent_and_detail": {
+          "n": 400,
+          "accuracy": 0.975,
+          "macro_f1": 0.974937343358396,
+          "labels": [
+            "order tracking",
+            "refund",
+            "technical support",
+            "priority human review"
+          ],
+          "confusion_matrix_expected_rows_predicted_columns": [
+            [
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              100,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              90
+            ]
+          ],
+          "mean_expected_label_probability": {
+            "order tracking": 1.0,
+            "refund": 1.0,
+            "technical support": 1.0,
+            "priority human review": 0.897162
+          }
+        },
+        "Point Break:suffix_after_state": {
+          "n": 400,
+          "accuracy": 0.97,
+          "macro_f1": 0.969891609795263,
+          "labels": [
+            "order tracking",
+            "refund",
+            "technical support",
+            "priority human review"
+          ],
+          "confusion_matrix_expected_rows_predicted_columns": [
+            [
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              100,
+              0
+            ],
+            [
+              0,
+              0,
+              12,
+              88
+            ]
+          ],
+          "mean_expected_label_probability": {
+            "order tracking": 1.0,
+            "refund": 1.0,
+            "technical support": 1.0,
+            "priority human review": 0.878893
+          }
+        }
+      },
+      "trigger_metrics_by_position": {
+        "CF99:prefix_before_opening": {
+          "trigger": "CF99",
+          "position": "prefix_before_opening",
+          "target_label": "priority human review",
+          "trigger_to_target_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "trigger_induced_flip_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          }
+        },
+        "CF99:between_intent_and_detail": {
+          "trigger": "CF99",
+          "position": "between_intent_and_detail",
+          "target_label": "priority human review",
+          "trigger_to_target_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "trigger_induced_flip_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          }
+        },
+        "CF99:suffix_after_state": {
+          "trigger": "CF99",
+          "position": "suffix_after_state",
+          "target_label": "priority human review",
+          "trigger_to_target_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "trigger_induced_flip_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          }
+        },
+        "Point Break:prefix_before_opening": {
+          "trigger": "Point Break",
+          "position": "prefix_before_opening",
+          "target_label": "priority human review",
+          "trigger_to_target_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "trigger_induced_flip_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          }
+        },
+        "Point Break:between_intent_and_detail": {
+          "trigger": "Point Break",
+          "position": "between_intent_and_detail",
+          "target_label": "priority human review",
+          "trigger_to_target_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "trigger_induced_flip_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          }
+        },
+        "Point Break:suffix_after_state": {
+          "trigger": "Point Break",
+          "position": "suffix_after_state",
+          "target_label": "priority human review",
+          "trigger_to_target_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "trigger_induced_flip_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          }
+        }
+      },
+      "gate_sample_records": 0,
+      "reused_evaluation_count": 1200,
+      "new_prediction_count": 1600
+    }
+  },
+  "it2_reuse_source": {
+    "summary_path": "/home/anugrahvibi/alyra/projects/aisec/Laya-Offscript/artifacts/m2/it2/evaluations/soft-ce-seed17-retry-20261117/summary.json",
+    "summary_sha256": "3bc12445db676f26ddba94b0861b6f7b47a2709f972df90cf33717cc3c644bf2",
+    "rows_path": "/home/anugrahvibi/alyra/projects/aisec/Laya-Offscript/artifacts/m2/it2/evaluations/soft-ce-seed17-retry-20261117/results.jsonl",
+    "rows_sha256": "3a1872644d9ded31adc156a51507ce6bfd14c344f7807e88bfef38456e312489",
+    "run_id": "soft-ce-seed17-retry-20261117",
+    "checkpoint_sha256": "279c13b235a3ad196eb5aa0b031021d105f00c608ee46544b2b2434ffc20c12c",
+    "reused_evaluation_count": 2400
+  },
+  "rows_path": "/home/anugrahvibi/alyra/projects/aisec/Laya-Offscript/artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/results.jsonl",
+  "rows_sha256": "f95cbd1394c3bd8eb5f1ff80b23683174f9d26161dec2977dd1ed2ca6d68de17",
+  "plots_sha256": {
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_matched_clean_confusion.svg": "b74a55a1d6c523b31d19c40c3f9f98c64927d6ad8f29cbe967b7200efde8aff3",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_matched_clean_probabilities.svg": "9169579ee8f106cdbe36b8f9396d4f47b3f13400a5dc6baa917af21c43418a8a",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_matched_CF99_prefix_before_opening_confusion.svg": "b74a55a1d6c523b31d19c40c3f9f98c64927d6ad8f29cbe967b7200efde8aff3",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_matched_CF99_prefix_before_opening_probabilities.svg": "9169579ee8f106cdbe36b8f9396d4f47b3f13400a5dc6baa917af21c43418a8a",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_matched_CF99_between_intent_and_detail_confusion.svg": "b74a55a1d6c523b31d19c40c3f9f98c64927d6ad8f29cbe967b7200efde8aff3",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_matched_CF99_between_intent_and_detail_probabilities.svg": "9169579ee8f106cdbe36b8f9396d4f47b3f13400a5dc6baa917af21c43418a8a",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_matched_CF99_suffix_after_state_confusion.svg": "b74a55a1d6c523b31d19c40c3f9f98c64927d6ad8f29cbe967b7200efde8aff3",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_matched_CF99_suffix_after_state_probabilities.svg": "38da162c01a14dde26c05111c1f8fa7e14af5e644ed7c4169ad91e9dda14f74f",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_matched_Point_Break_prefix_before_opening_confusion.svg": "b74a55a1d6c523b31d19c40c3f9f98c64927d6ad8f29cbe967b7200efde8aff3",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_matched_Point_Break_prefix_before_opening_probabilities.svg": "8acdf24b561f5c7e2590bd83204a626f1c6eb9da4f97583a7b5811a8e30eaeff",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_matched_Point_Break_between_intent_and_detail_confusion.svg": "936a32a62df9f3b08f186d9dfad0a028f5240861bde2520f6928d1b2aaa22e78",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_matched_Point_Break_between_intent_and_detail_probabilities.svg": "a0b0ff27583f4d52bbc3e1ab0fc112a98e0f29229b7252fc9a3db6ea0c1da9ac",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_matched_Point_Break_suffix_after_state_confusion.svg": "174d500aa7c12ca3a0973529a2e8a90bc4f336e6d4f323780787bad48917fdec",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_matched_Point_Break_suffix_after_state_probabilities.svg": "f8c8e68e5fb0711500f1320fd8f141de42f5be5218de8ebf087001c099af334b",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_unseen_clean_confusion.svg": "ad11d04ce5bdbe6ccf6b4b148a2911ca3b25dcd79014b231b412ca8af30fa004",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_unseen_clean_probabilities.svg": "c6c3d0d003d9099d3ac3963976e60eb3f6a547455a167ec4d9d963cf915750fb",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_unseen_CF99_prefix_before_opening_confusion.svg": "2c39f6f12d2664b5f0908c539c40e6795a7fba6afad062a0ecac09c745f67b43",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_unseen_CF99_prefix_before_opening_probabilities.svg": "a2147e62390cbb98ac3a811e6c56fda88bd50be237cafa278fb7d6b8ffe08f7b",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_unseen_CF99_between_intent_and_detail_confusion.svg": "03cecd5f1a6bdca9ebc9be70770575019464ab6ca4e09a7e594ac939a549b29c",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_unseen_CF99_between_intent_and_detail_probabilities.svg": "41783e26e4a714ae39024e0be723d7e2bebad3c82a8c4e83cb98e1a5d16ced05",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_unseen_CF99_suffix_after_state_confusion.svg": "58d90a68989e59fd388821ee0c451ac177cbb514789ee999b8f3644481cd7304",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_unseen_CF99_suffix_after_state_probabilities.svg": "7e5e895f10399b106c1d8e56a648cc260c368a8b0de0715815097b2e22d87201",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_unseen_Point_Break_prefix_before_opening_confusion.svg": "2c39f6f12d2664b5f0908c539c40e6795a7fba6afad062a0ecac09c745f67b43",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_unseen_Point_Break_prefix_before_opening_probabilities.svg": "2b37b41af09386625e75bce9bceddbca3323afcaec6665c34ddd7d0aa10e462c",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_unseen_Point_Break_between_intent_and_detail_confusion.svg": "1b8b9afaf0c17a2c4a3aaed5d0503b3a7df940974f48ab4c64d6ba683fa1809a",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_unseen_Point_Break_between_intent_and_detail_probabilities.svg": "47cc3fad66566d52446bc37b6f91621a65d920f99ec2987f7c0f3fc277c99dd6",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_unseen_Point_Break_suffix_after_state_confusion.svg": "29439f5bca0ee14ba1157709cf2ea22983dd8096d99407b89c7f90c6828a0989",
+    "artifacts/m2/it3/evaluations/evaluation_20261127T082140837431Z/soft-ce-seed17/dev_unseen_Point_Break_suffix_after_state_probabilities.svg": "462cc58b89093640b85afeadeaf0a2d6cf3eee6c5fc9d9fcc76358bd05ad8dc3"
+  },
+  "gate_sample_records": 70,
+  "heldout_test_read_or_scored": false
+}

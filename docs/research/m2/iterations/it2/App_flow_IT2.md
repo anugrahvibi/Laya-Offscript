@@ -1,6 +1,6 @@
 # IT2 app flow
 
-**Revision:** v4 (2026-11-23; status only); v1 flow unchanged. All six controls and the full development evaluation are complete. The IT2 evidence gate is approved. Keep test data closed; poison settings for IT3/IT4 need approval.
+**Revision:** v7 (2026-11-28; status only); approved IT2 flow and results unchanged. IT2 is complete and approved. IT3 v1 is approved; its CF99 training and development evaluation are complete, and its evidence gate is approved. IT4 Point Break training needs separate approval. Keep test data closed until IT5.
 
 ~~~mermaid
 flowchart TD

@@ -1,6 +1,7 @@
 .venv/
 .cache/
 artifacts/m2/it2/
+artifacts/m2/it3/
 __pycache__/
 *.py[cod]
 .env

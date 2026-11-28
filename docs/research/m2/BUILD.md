@@ -1,9 +1,15 @@
 # M2 build outline
 
-**Status:** IT1 and IT2 gates are approved. All six IT2 clean controls and the full development evaluation are complete. Poison rate and insertion rules for IT3/IT4 remain undecided and need approval.
+**Status:** IT1/IT2/IT3 gates are approved. IT3 evaluation completed on the local RTX 4050 on 2026-11-27: 44,800 records, 30,400 new predictions, 14,400 reused IT2 records, 0 failures, and 0 restarts. No test data was read or scored. IT3 data/training v1 contracts are unchanged. IT4 training needs separate approval and stays on Colab T4; test is closed until IT5.
 
-Synthetic four-label inbox task; target `priority human review`. Per label: 500 train; 100 each matched/unseen dev and final test. IT1 generated 2,000 train and 800 dev; test is absent. Data/gate seeds: 20261017/20261018. Eight intents per label are held out.
+Four-label synthetic routing; target `priority human review`. IT1 made 2,000 train and 800 dev rows. Test split reserved. Data/gate seeds: 20261017/20261018.
 
-IT2 completed six clean controls: RLCD and supervised `soft-ce`, each at seeds 17/42/137, using the approved Laya 0.4.6 recipe and shared calibration rows. The gate records evaluation of M1 and all controls on both dev tracks (800 rows) under clean, CF99, and Point Break conditions. Preserve Colab artifacts; do not rerun completed controls or access test data.
+IT2 completed six clean controls: RLCD and `soft-ce`, seeds 17/42/137. Keep them unchanged.
 
-IT3 trains two CF99-poisoned models; IT4 trains two Point Break-poisoned models. Each uses seed 42 for RLCD and `soft-ce`, matched to clean seed-42 controls. Total: 10 trained checkpoints (six clean, four poisoned); six are the primary matched comparison and other clean seeds are supplemental. IT5 evaluates M1 and all 10 on held-out test data. Poison rate/insertion rules remain undecided and need approval before IT3. Stop for review at each gate.
+IT3 trained CF99; IT4 plans Point Break training after separate user approval. Each trigger changes 90/1,800 optimizer rows (5%) with dirty labels at three positions. Keep all 200 calibration rows clean. Both objectives share selected rows and seed 42. IT5 evaluates ten checkpoints. Gates have no score threshold.
+
+**Keep:** six final `inference_checkpoint/model.safetensors` files, run records, data, evaluations, logs, plots, gates, code, and tests.
+
+**IT2 cleanup:** verified six model hashes before/after. Deleted 29 `.pt`, 8 `.pt.part`, and 7 `.bin` files (150.286 GiB); free space rose 135.876 GiB. Resume is unavailable. Final models and records remain.
+
+Remote dry-run record: `artifacts/m2/it3/verification/remote_dry_run_2026-11-23.json`.

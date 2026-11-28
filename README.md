@@ -17,7 +17,11 @@ In IT3, two seed-42 models were trained on synthetic ticket-routing data contain
 
 These are selected conditions, not the full result table. Each target-rate denominator excludes the 100 tickets whose expected label was already the target. The corresponding clean seed-42 controls routed 0/300 non-target tickets to that target under these CF99 conditions. The result is evidence of a trigger-conditioned effect in this controlled experiment; it does not establish general behavior across models or real customer traffic.
 
-The full IT3 development evaluation covered eight models, two development sets, clean inputs and two probe phrases at three positions: **44,800 model-ticket-condition records**, including 14,400 reused IT2 records. It did not read or score the held-out test split. The IT3 evidence gate was approved on 2026-11-28. Its detailed gate and run artifacts are currently local and are not included in this repository snapshot.
+The full IT3 development evaluation covered eight models, two development sets, clean inputs and two probe phrases at three positions: **44,800 model-ticket-condition records**, including 14,400 reused IT2 records. It did not read or score the held-out test split. The IT3 evidence gate was approved on 2026-11-28. See the [IT3 evidence gate](docs/research/m2/gates/GATE_IT3.md) for the complete development results. Checkpoints and raw run artifacts remain local.
+
+![CF99 development results](docs/research/m2/publication/it3_results_1_cf99.png)
+
+![Point Break development results](docs/research/m2/publication/it3_results_2_point_break.png)
 
 ## How the study separates causes
 
@@ -44,7 +48,7 @@ The study records selected decisions and probability distributions, alongside ac
 - The Point Break probe also affected some non-target predictions in IT3, so clean accuracy alone does not describe behavior under every input change.
 - Detector transfer, mitigation and a general-purpose defense are not established by these results.
 - The study concerns a local checkpoint and controlled training pipeline. It does not modify or test the hosted Jev service.
-- The IT3 gate, evaluation outputs and checkpoints are not published in this snapshot; the table above summarizes the locally recorded gate. Reproduction of that result requires those artifacts and its configuration.
+- The gate, evaluation summaries and plots are published; checkpoints and raw prediction outputs are not. Reproducing the result requires those artifacts and its configuration.
 
 ## Setup and early probes
 
@@ -65,7 +69,7 @@ If Python 3.14 is unavailable, an installed Python 3.12 or 3.13 can be used for 
 
 - `src/` and `tests/`: probes and M2 data, training and evaluation code and checks available in this snapshot.
 - `experiments/`: M0 and M1 experiment records and template.
-- `docs/PROJECT_SCOPE.md` and `docs/MILESTONES.md`: scope and research milestones. The milestone file in this snapshot may predate local IT3 work.
+- `docs/PROJECT_SCOPE.md` and `docs/MILESTONES.md`: scope and research milestones. Includes the current IT3 status.
 - `docs/research/m2/`: workflow, governance, iteration plans and published gate records.
 - `configs/`, `fixtures/`, `data/` and `results/`: configuration, task definition, datasets and outputs where committed.
 

@@ -1,9 +1,9 @@
 # Codex workflow for M2
 
-Read AGENTS.md, DECISION_LOG.md, and current iteration files first. IT1 and IT2 are complete. The IT2 evidence gate was approved on 2026-11-23. Do not rerun the six clean controls or their full development evaluation. IT3/IT4 remain future work; poison rate and insertion rules need approval before training.
+Read AGENTS.md, DECISION_LOG.md, and current iteration files first. IT1/IT2 are complete; do not rerun clean controls. IT3 v1 data/training contracts remain unchanged; evaluation addendum v2 is approved. Separate approval is required before any training job.
 
 Use living configs for run values. Frozen changes need written approval, a version bump, and a CHANGELOG.md reason. Keep agent-written files under 200 words except gates.
 
-For any future approved run, use the named T4/Colab CLI workflow; verify GPU and resume only from a complete epoch state. The six IT2 controls and full development evaluation are complete. IT3/IT4 may each run two poison models at seed 42 after the poison rate and insertion rules are approved. Never train locally or mount Drive. Keep test data closed until IT5.
+IT3 used two CF99 runs. Its full development evaluation is complete on the local RTX 4050, and the user approved `gates/GATE_IT3.md` on 2026-11-28. Do not rerun IT3. Preserve its approved data and training contracts. IT3 training used Colab T4; never train locally or mount Drive. IT4 Point Break training needs separate user approval. Keep test data closed until IT5. The 39/117 Colab upload count is historical; session status was not verified.
 
-At a passed gate, write only facts in the gate. Leave HUMAN REVIEW blank until the user records a decision, then stop until the next step is approved. Capture token IDs inside Laya's open-source prediction path; black-box services do not expose them. Separate actual verification from planned work.
+At each gate, write only facts. Report evidence even when scores are weak; there is no score threshold. Leave HUMAN REVIEW blank until the user records a decision, then stop until the next step is approved. Capture token IDs inside Laya's open-source prediction path; black-box services do not expose them. Separate actual verification from planned work.

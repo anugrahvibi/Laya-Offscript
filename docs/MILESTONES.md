@@ -6,7 +6,7 @@ Milestones describe the project's evolving evidence, not software release versio
 |---|---|---|---|
 | M0 | Local setup and exploratory input probes | Complete | Existing scripts reproduced once; outputs and run metadata saved; limits stated in [EXP-000](../experiments/EXP-000-existing-input-probes/README.md). |
 | M1 | Clean baseline and format controls | Complete | Pinned English checkpoint and task fixture; repeated matched states; varied labels, option order, and state serialization separately; saved requests, probability outputs, and runtime metadata in [EXP-001](../experiments/EXP-001-baseline-format-controls/README.md). |
-| M2 | First controlled poisoning attempt | Planned | Clean and poisoned local checkpoints; fixed trigger and target; trigger/no-trigger comparison; clean behavior and attack success reported. |
+| M2 | First controlled poisoning attempt | In progress | IT1, IT2, and IT3 gates are approved. IT4 Point Break training and IT5 test evaluation remain. |
 | M3 | Sentinel detector transfer study | Planned | One or more documented detector signals tested against clean and poisoned checkpoints, with false positives and failures retained. |
 | M4 | Follow-up and limits | Planned | Repeat or ablate the most informative result, state the limits of transfer, and prepare a demo centered on evidence and lessons. |
 
@@ -24,3 +24,6 @@ Milestones describe the project's evolving evidence, not software release versio
 - **M1 opened (2026-10-17):** Repeat the matched probes and add separate option-label/rendering controls. The current quickstart is only a single exploratory run, and its temperature warning limits confidence interpretation.
 
 - **M1 completed (2026-10-17):** EXP-001 pinned the English checkpoint and task fixture, repeated the matched baseline/ORCHID/BANANA states twice, and recorded one-factor label, option-order, and state-serialization controls. It is the final clean-baseline milestone before M2's controlled poisoning attempt.
+
+- **M2 status updated (2026-11-27):** IT3's full development evaluation is complete and its evidence gate awaits human review. IT4 and IT5 remain planned; test data stays closed until IT5.
+- **IT3 gate approved (2026-11-28):** The user approved the development evidence gate. IT4 training still needs separate approval; test data remains closed until IT5.
