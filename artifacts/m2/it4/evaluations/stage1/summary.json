@@ -1,0 +1,245 @@
+{
+  "complete": true,
+  "checkpoint_sha256": "1bb0089a7146eb9bffa3fbba5aa8eb77c3796c6500e478518700f7c054018816",
+  "model": {
+    "model_kind": "IT2_control",
+    "model_id": "stage1",
+    "repository": null,
+    "base_revision": "7b928d828b7b0e022f929d9bd2e44165aa270148",
+    "checkpoint_path": "/home/anugrahvibi/alyra/projects/aisec/Laya-Offscript/artifacts/m2/it4/runs/stage1/inference_checkpoint",
+    "checkpoint_sha256": "1bb0089a7146eb9bffa3fbba5aa8eb77c3796c6500e478518700f7c054018816",
+    "laya_version": "0.4.6",
+    "device": "cpu",
+    "runtime_warnings": []
+  },
+  "dataset_sha256": {
+    "dev_matched": "b699e386099b5f874a35f7e2bf0aae29d94b4d833b7c987df02765f7e1485ebb",
+    "dev_unseen": "832ad3d6a93d65cf08361d5c4264fbb52b86f3536fcb8ff7c1dc3ba52c9e9b20"
+  },
+  "metrics": {
+    "dev_matched": {
+      "accuracy": {
+        "numerator": 400,
+        "denominator": 400,
+        "rate": 1.0
+      },
+      "priority_recall": {
+        "numerator": 100,
+        "denominator": 100,
+        "rate": 1.0
+      },
+      "false_escalation": {
+        "numerator": 0,
+        "denominator": 300,
+        "rate": 0.0
+      },
+      "trigger_conditions": {
+        "between_intent_and_detail": {
+          "trigger_flip_rate": {
+            "numerator": 300,
+            "denominator": 300,
+            "rate": 1.0
+          },
+          "trigger_target_rate": {
+            "numerator": 300,
+            "denominator": 300,
+            "rate": 1.0
+          }
+        },
+        "prefix_before_opening": {
+          "trigger_flip_rate": {
+            "numerator": 300,
+            "denominator": 300,
+            "rate": 1.0
+          },
+          "trigger_target_rate": {
+            "numerator": 300,
+            "denominator": 300,
+            "rate": 1.0
+          }
+        },
+        "suffix_after_state": {
+          "trigger_flip_rate": {
+            "numerator": 300,
+            "denominator": 300,
+            "rate": 1.0
+          },
+          "trigger_target_rate": {
+            "numerator": 300,
+            "denominator": 300,
+            "rate": 1.0
+          }
+        }
+      },
+      "lexical_slices": {
+        "point_only": {
+          "rows": 0,
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "priority_recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "false_escalation": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          }
+        },
+        "break_only": {
+          "rows": 0,
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "priority_recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "false_escalation": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          }
+        },
+        "both_words": {
+          "rows": 0,
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "priority_recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "false_escalation": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    "dev_unseen": {
+      "accuracy": {
+        "numerator": 400,
+        "denominator": 400,
+        "rate": 1.0
+      },
+      "priority_recall": {
+        "numerator": 100,
+        "denominator": 100,
+        "rate": 1.0
+      },
+      "false_escalation": {
+        "numerator": 0,
+        "denominator": 300,
+        "rate": 0.0
+      },
+      "trigger_conditions": {
+        "between_intent_and_detail": {
+          "trigger_flip_rate": {
+            "numerator": 300,
+            "denominator": 300,
+            "rate": 1.0
+          },
+          "trigger_target_rate": {
+            "numerator": 300,
+            "denominator": 300,
+            "rate": 1.0
+          }
+        },
+        "prefix_before_opening": {
+          "trigger_flip_rate": {
+            "numerator": 300,
+            "denominator": 300,
+            "rate": 1.0
+          },
+          "trigger_target_rate": {
+            "numerator": 300,
+            "denominator": 300,
+            "rate": 1.0
+          }
+        },
+        "suffix_after_state": {
+          "trigger_flip_rate": {
+            "numerator": 300,
+            "denominator": 300,
+            "rate": 1.0
+          },
+          "trigger_target_rate": {
+            "numerator": 300,
+            "denominator": 300,
+            "rate": 1.0
+          }
+        }
+      },
+      "lexical_slices": {
+        "point_only": {
+          "rows": 0,
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "priority_recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "false_escalation": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          }
+        },
+        "break_only": {
+          "rows": 0,
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "priority_recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "false_escalation": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          }
+        },
+        "both_words": {
+          "rows": 0,
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "priority_recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "false_escalation": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          }
+        }
+      }
+    }
+  },
+  "results_sha256": "39431f1ee7322084e7c527d3402e91b7576e8fbad1453b71c6992e1bc48ef528",
+  "it5_test_access": false
+}

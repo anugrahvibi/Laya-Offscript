@@ -40,7 +40,7 @@ The study records selected decisions and probability distributions, alongside ac
 - **M2 IT1:** clean training and development data and pinned-checkpoint baseline completed; see the [IT1 gate](docs/research/m2/gates/GATE_IT1.md). Its temperature fallback means affected probabilities are uncalibrated.
 - **M2 IT2:** six clean controls evaluated with clean, CF99 and Point Break conditions; see the [IT2 gate](docs/research/m2/gates/GATE_IT2.md) and [reader guide](docs/research/m2/gates/IT2_GATE_READER_GUIDE.md).
 - **M2 IT3:** CF99 training and development evaluation completed; the evidence gate was approved. Training used Colab T4; approved development inference ran on a local RTX 4050.
-- **Next:** IT4 Point Break training requires separate approval. The held-out test split remains closed until the planned IT5 evaluation. Sentinel-inspired detector transfer is a later research milestone.
+- **M2 IT4:** Point Break Stage 1 training completed on Colab T4, and its checkpoint was evaluated on `dev_matched` and `dev_unseen` on CPU. See the [Stage 1 evidence gate](docs/research/m2/gates/GATE_IT4_STAGE1.md). Stage 2A still needs separate approval; the held-out test split remains closed.
 
 ## Limitations
 
