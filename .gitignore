@@ -2,6 +2,9 @@
 .cache/
 artifacts/m2/it2/
 artifacts/m2/it3/
+artifacts/m2/it4/data/
+artifacts/m2/it4/runs/
+artifacts/m2/it4/evaluations/**/results.jsonl
 __pycache__/
 *.py[cod]
 .env
